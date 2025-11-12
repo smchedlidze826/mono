@@ -2,7 +2,13 @@
   "name": "@shell-mfe/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "npm run start:shell",
+    "start:shell": "NX_DAEMON=false NX_ISOLATE_PLUGINS=false nx serve shell --devRemotes=admin,reports",
+    "start:admin": "NX_DAEMON=false NX_ISOLATE_PLUGINS=false nx serve admin",
+    "start:reports": "NX_DAEMON=false NX_ISOLATE_PLUGINS=false nx serve reports",
+    "start:remotes": "NX_DAEMON=false NX_ISOLATE_PLUGINS=false nx run-many -t serve --projects=admin,reports --parallel"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~20.3.0",
