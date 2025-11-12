@@ -1,0 +1,19 @@
+<section class="reports-entry">
+  <header>
+    <p class="eyebrow">Insights</p>
+    <h2>Reports Snapshot</h2>
+    <p class="lede">
+      Lightweight KPIs rendered inside the host application. Fetch logic can be
+      expanded independently from the shell.
+    </p>
+  </header>
+
+  <div class="report-grid">
+    <article *ngFor="let report of reports">
+      <h3>{{ report.name }}</h3>
+      <p class="metric">{{ report.metric }}</p>
+      <small>{{ report.updated }}</small>
+      <p class="description">{{ report.description }}</p>
+    </article>
+  </div>
+</section>

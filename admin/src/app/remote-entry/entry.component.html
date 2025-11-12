@@ -1,0 +1,35 @@
+<section class="admin-entry">
+  <header>
+    <p class="eyebrow">Environment</p>
+    <h2>Admin Console</h2>
+    <p class="lede">
+      Toggle capabilities across the platform and monitor the most important
+      operational metrics.
+    </p>
+  </header>
+
+  <div class="stats">
+    <article *ngFor="let stat of stats">
+      <span class="label">{{ stat.label }}</span>
+      <span class="value">{{ stat.value }}</span>
+      <span class="delta" [class.positive]="stat.delta >= 0" [class.negative]="stat.delta < 0">
+        {{ stat.delta >= 0 ? '+' : '' }}{{ stat.delta }}%
+      </span>
+    </article>
+  </div>
+
+  <section class="tasks">
+    <h3>Operational Tasks</h3>
+    <ul>
+      <li *ngFor="let task of tasks">
+        <div>
+          <strong>{{ task.title }}</strong>
+          <p>{{ task.owner }}</p>
+        </div>
+        <span class="status" [class.done]="task.status === 'Complete'">{{
+          task.status
+        }}</span>
+      </li>
+    </ul>
+  </section>
+</section>
