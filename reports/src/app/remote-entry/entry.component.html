@@ -1,19 +1,35 @@
 <section class="reports-entry">
-  <header>
+  <cds-clickable-tile class="reports-card">
     <p class="eyebrow">Insights</p>
     <h2>Reports Snapshot</h2>
     <p class="lede">
       Lightweight KPIs rendered inside the host application. Fetch logic can be
       expanded independently from the shell.
     </p>
-  </header>
+    <cds-button kind="primary">Export CSV</cds-button>
+  </cds-clickable-tile>
 
-  <div class="report-grid">
-    <article *ngFor="let report of reports">
-      <h3>{{ report.name }}</h3>
-      <p class="metric">{{ report.metric }}</p>
-      <small>{{ report.updated }}</small>
-      <p class="description">{{ report.description }}</p>
-    </article>
-  </div>
+  <cds-grid condensed class="report-grid">
+    <cds-row>
+      <cds-column
+        sm="4"
+        md="4"
+        lg="8"
+        *ngFor="let report of reports"
+        class="report-column"
+      >
+        <cds-clickable-tile class="report-tile">
+          <div class="tile-heading">
+            <h3>{{ report.name }}</h3>
+            <cds-tag size="sm" [attr.kind]="trendKind(report.trend)">
+              {{ report.trend === 'negative' ? 'Down' : 'Up' }}
+            </cds-tag>
+          </div>
+          <p class="metric">{{ report.metric }}</p>
+          <small>{{ report.updated }}</small>
+          <p class="description">{{ report.description }}</p>
+        </cds-clickable-tile>
+      </cds-column>
+    </cds-row>
+  </cds-grid>
 </section>

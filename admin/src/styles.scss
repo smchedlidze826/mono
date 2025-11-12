@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@carbon/styles';
+
+:root {
+  min-height: 100%;
+}
+
+body,
+app-root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
